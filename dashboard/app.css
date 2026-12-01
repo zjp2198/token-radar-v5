@@ -1,0 +1,88 @@
+/* Token Launch Radar — a ledger, not a terminal.
+   Paper background, ink text, one deep-green accent, tabular figures. */
+:root {
+  --paper: #faf8f1;
+  --paper-2: #f3efe4;
+  --ink: #1c1a16;
+  --ink-soft: #5b564a;
+  --line: #ddd5c2;
+  --green: #1a5c3a;
+  --green-soft: #e3efe6;
+  --amber: #8a5a00;
+  --red: #8c2f1b;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.5;
+}
+h1, h2, h3 { font-family: var(--serif); margin: 0; }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); padding: 0 4px; border-radius: 3px; }
+
+.masthead { border-bottom: 3px double var(--ink); padding: 20px 24px 14px; }
+.masthead-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.masthead h1 { font-size: 34px; letter-spacing: 0.01em; }
+.tagline { margin: 4px 0 0; color: var(--ink-soft); font-style: italic; }
+.masthead-meta { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--ink-soft); white-space: pre-line; }
+.ledger-note { max-width: 900px; margin: 12px 0 0; color: var(--ink-soft); }
+
+.integrity { padding: 16px 24px; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.integrity h2 { font-size: 17px; margin-bottom: 10px; }
+.integrity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.integrity h3 { font-size: 14px; color: var(--green); margin-bottom: 4px; }
+.integrity p, .integrity li { font-size: 13.5px; margin: 4px 0; }
+.integrity ul { margin: 4px 0; padding-left: 18px; }
+
+.controls {
+  display: flex; gap: 14px; align-items: end; flex-wrap: wrap;
+  padding: 14px 24px; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 12.5px;
+}
+.controls label { display: flex; flex-direction: column; gap: 3px; color: var(--ink-soft); }
+.controls label.check { flex-direction: row; align-items: center; gap: 6px; }
+.controls input[type="search"], .controls select {
+  font: inherit; color: var(--ink); background: #fff;
+  border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px;
+}
+.count { margin-left: auto; color: var(--ink-soft); }
+
+main { padding: 0 24px 24px; }
+table.board { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.board th, .board td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.board thead th {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--ink-soft);
+  position: sticky; top: 0; background: var(--paper);
+}
+.board tbody tr { cursor: pointer; }
+.board tbody tr:hover { background: var(--green-soft); }
+.board tbody tr.top5 { background: #f2ecd9; }
+.num { text-align: right !important; font-family: var(--mono); font-size: 12.5px; }
+.slug { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); display: block; }
+.watch { color: var(--green); font-weight: bold; }
+.interval { color: var(--ink-soft); font-size: 11.5px; display: block; }
+
+.detail { border: 2px solid var(--green); border-radius: 6px; padding: 18px 20px; margin: 18px 0; background: #fff; }
+.detail h2 { font-size: 24px; }
+.detail h3 { font-size: 15px; color: var(--green); margin: 16px 0 6px; }
+.detail p, .detail li { font-size: 14px; }
+.detail ol { padding-left: 20px; }
+.detail ol li { margin: 8px 0; }
+.detail table.formula { border-collapse: collapse; margin: 8px 0; }
+.detail table.formula td { border: 1px solid var(--line); padding: 6px 10px; font-family: var(--mono); font-size: 12.5px; }
+.detail table.formula td:first-child { color: var(--ink-soft); }
+#detailClose { font: inherit; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; cursor: pointer; margin-bottom: 10px; }
+
+.comps { margin-top: 28px; }
+.comps h2 { font-size: 19px; margin-bottom: 6px; }
+.comps p { color: var(--ink-soft); font-size: 13.5px; max-width: 900px; }
+.comps tbody tr { cursor: default; }
+
+footer { border-top: 3px double var(--ink); padding: 14px 24px 24px; color: var(--ink-soft); font-size: 13px; }

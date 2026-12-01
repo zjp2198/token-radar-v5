@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-top">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Which pre-token protocol is worth farming next, and what to do about it.</p>
+    </div>
+    <div class="masthead-meta" id="metaLine">Loading…</div>
+  </div>
+  <p class="ledger-note">
+    A ledger, not a tip sheet. Every implied value below is this radar's own claim,
+    computed from the sealed snapshot's own figures — never from a hardcoded list of
+    names. A protocol is listed as "records no token" when DefiLlama carries no
+    gecko_id or symbol for it; that is the record, not proof it has none.
+  </p>
+</header>
+
+<section class="integrity" id="integrity">
+  <h2>How the numbers are made — and where they can be wrong</h2>
+  <div class="integrity-grid">
+    <div>
+      <h3>The value model</h3>
+      <p><code>implied = TVL × category median mcap/TVL × token odds × growth</code></p>
+      <p>Token odds are P(records a token | category, age bucket), read off all 758
+      protocols. The multiple is the median mcap/TVL of the same category's protocols
+      that already trade. Growth is a tilt only: 10% of the 7-day move, capped at ±3%.</p>
+    </div>
+    <div>
+      <h3>Validation</h3>
+      <p id="validationLine">Held-out checks run at build time; see the build log.</p>
+      <p>Odds validated two ways — walk-forward and leave-one-out — and both beat the
+      base rate. TVL, chain count and growth were tested as odds inputs and failed both
+      tests, so none of them enters the odds.</p>
+    </div>
+    <div>
+      <h3>Assumptions &amp; warnings</h3>
+      <ul>
+        <li>Multiples come from only 128 protocols with a positive market cap; thin
+        categories fall back to the global median — the interval shows how wide that is.</li>
+        <li>Farm costs are estimates, not quotes. Gas moves; check before you transact.</li>
+        <li>Never sign a claim link from a DM or a search ad. Only the protocol's own site.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug…" autocomplete="off"></label>
+  <label>Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <label>Sort
+    <select id="sort">
+      <option value="implied">Implied value ↓</option>
+      <option value="tvl">TVL ↓</option>
+      <option value="odds">Token odds ↓</option>
+      <option value="age">Age ↓</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </label>
+  <span class="count" id="rowCount"></span>
+</section>
+
+<main>
+  <section id="boardWrap">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th class="num">TVL</th>
+          <th class="num">Age</th>
+          <th class="num">Token odds</th>
+          <th class="num">Multiple</th>
+          <th class="num">Implied value</th>
+          <th class="num">Farm cost</th>
+        </tr>
+      </thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </section>
+
+  <section id="detail" class="detail" hidden>
+    <button id="detailClose" type="button">← Back to the board</button>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="comps">
+    <h2>Already trading — the comps</h2>
+    <p>These protocols already have a token that trades, so they are not farmable
+    for a launch. They are the evidence the multiples come from: each row shows the
+    market cap the record actually carries and the mcap/TVL multiple it implies.</p>
+    <table class="board" id="compsTable">
+      <thead>
+        <tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Multiple</th></tr>
+      </thead>
+      <tbody id="compsBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Snapshot: DefiLlama protocols, fetched 2026-11-14. Board and farm plans are
+  computed from that snapshot alone. Implied values are this radar's claims, not
+  make.fun's, and not a prediction that a token will be issued.</p>
+</footer>
+
+<script src="zdata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
